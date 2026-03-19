@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>COLE FÁCIL KD</title>
+
+<style>
+body{
+font-family: Arial;
+background: linear-gradient(#cceeff,#ffffff);
+text-align:center;
+}
+h1{color:#00bcd4;}
+button{
+padding:10px;
+margin:5px;
+background:#00bcd4;
+color:white;
+border:none;
+border-radius:10px;
+}
+li{
+margin:10px;
+padding:10px;
+background:#e0f7fa;
+list-style:none;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🩵 COLE FÁCIL KD</h1>
+
+<div id="login">
+<input id="correo" placeholder="Correo"><br><br>
+<input id="pass" type="password" placeholder="Contraseña"><br><br>
+<button onclick="login()">Entrar</button>
+</div>
+
+<div id="app" style="display:none;">
+<h2>Panel Docente</h2>
+
+<button onclick="agregar()">➕ Estudiante</button>
+
+<ul id="lista"></ul>
+
+</div>
+
+<script>
+
+let estudiantes = [];
+
+function login(){
+let c = document.getElementById("correo").value;
+let p = document.getElementById("pass").value;
+
+if(c=="admin" && p=="123"){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+}else{
+alert("Datos incorrectos");
+}
+}
+
+function agregar(){
+let nombre = prompt("Nombre del estudiante");
+if(nombre){
+estudiantes.push({
+nombre:nombre,
+asistencia:"🟢",
+conducta:"🟢",
+evidencia:"✔",
+comentario:""
+});
+mostrar();
+}
+}
+
+function mostrar(){
+let lista = document.getElementById("lista");
+lista.innerHTML="";
+
+estudiantes.forEach((e,i)=>{
+let li = document.createElement("li");
+
+li.innerHTML = `
+<b>${e.nombre}</b><br>
+
+Asistencia:
+<select onchange="cambiarAsistencia(${i},this.value)">
+<option>🟢</option>
+<option>🔴</option>
+<option>🔵</option>
+<option>🟠</option>
+</select><br>
+
+Conducta:
+<select onchange="cambiarConducta(${i},this.value)">
+<option>🟢</option>
+<option>🟡</option>
+<option>🔴</option>
+</select><br>
+
+Evidencia:
+<select onchange="cambiarEvidencia(${i},this.value)">
+<option>✔</option>
+<option>◼</option>
+<option>❌</option>
+</select><br>
+
+<button onclick="voz(${i})">🎤 Comentario</button>
+<p>${e.comentario}</p>
+`;
+
+lista.appendChild(li);
+});
+}
+
+function cambiarAsistencia(i,val){estudiantes[i].asistencia=val;}
+function cambiarConducta(i,val){estudiantes[i].conducta=val;}
+function cambiarEvidencia(i,val){estudiantes[i].evidencia=val;}
+
+function voz(i){
+let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+rec.lang="es-ES";
+rec.start();
+
+rec.onresult = function(e){
+estudiantes[i].comentario = e.results[0][0].transcript;
+mostrar();
+}
+}
+
+</script>
+
+</body>
+</html>
